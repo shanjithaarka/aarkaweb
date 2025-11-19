@@ -72,8 +72,8 @@ class _CtaCardWidgetState extends State<CtaCardWidget>
 
   @override
   Widget build(BuildContext context) {
-    final fontSize =
-        widget.isMobileView ? 8.0 : (widget.isTabletView ? 12.0 : 16.0);
+    // final fontSize =
+    //     widget.isMobileView ? 8.0 : (widget.isTabletView ? 12.0 : 16.0);
     final cardHeight = MediaQuery.of(context).size.height * 0.05;
     final cardWidth = MediaQuery.of(context).size.width * 0.25;
     return AnimatedBuilder(

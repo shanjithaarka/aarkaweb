@@ -23,7 +23,7 @@ class _OptimizedHeroVideoWidgetState extends State<OptimizedHeroVideoWidget>
   @override
   void initState() {
     super.initState();
-    print('OptimizedHeroVideoWidget initialized');
+    debugPrint('OptimizedHeroVideoWidget initialized');
     // Resume video when widget is recreated after navigation
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted)
@@ -34,7 +34,7 @@ class _OptimizedHeroVideoWidgetState extends State<OptimizedHeroVideoWidget>
         final video = bloc.state.videoElement;
 
         if (video != null) {
-          print(
+          debugPrint(
             'Video state - paused: ${video.paused}, currentTime: ${video.currentTime}, readyState: ${video.readyState}',
           );
 
@@ -51,15 +51,15 @@ class _OptimizedHeroVideoWidgetState extends State<OptimizedHeroVideoWidget>
           // Only attempt to play if video exists and is paused
           if (video.paused) {
             await video.play();
-            print('Video resumed successfully - paused: ${video.paused}');
+            debugPrint('Video resumed successfully - paused: ${video.paused}');
           } else {
-            print('Video is already playing');
+            debugPrint('Video is already playing');
           }
         } else {
-          print('Video element is null');
+          debugPrint('Video element is null');
         }
       } catch (e) {
-        print('Error resuming video: $e');
+        debugPrint('Error resuming video: $e');
       }
     });
   }
@@ -122,7 +122,7 @@ class _OptimizedHeroVideoWidgetState extends State<OptimizedHeroVideoWidget>
               state.videoElement != null &&
               state.videoElement!.paused) {
             state.videoElement!.play().catchError((e) {
-              print('Error playing video in build: $e');
+              debugPrint('Error playing video in build: $e');
             });
           }
         });

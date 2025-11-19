@@ -1,11 +1,12 @@
 import 'dart:html' as html;
 
 import 'package:aarkaweb/core/home/presentation/home/html5_playlist_manager.dart';
-import 'package:aarkaweb/resources/app_assets.dart';
 import 'package:aarkaweb/services/api_service.dart';
 import 'package:bloc/bloc.dart';
+import 'package:flutter/foundation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
+import 'package:video_player/video_player.dart';
 
 part 'home_bloc.freezed.dart';
 
@@ -15,17 +16,47 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final ApiService apiService;
 
   HomeBloc(this.apiService) : super(const HomeState()) {
+    Future<VideoPlayerController> initializeVidePlayer() async {
+      final _controller = VideoPlayerController.networkUrl(
+        Uri.parse(
+          'https://firebasestorage.googleapis.com/v0/b/agentiqminds-2b050.firebasestorage.app/o/output.mp4?alt=media&token=34ce3e72-0a10-4458-8efb-6743f5fa8e59',
+        ),
+        videoPlayerOptions: VideoPlayerOptions(
+          allowBackgroundPlayback: true,
+          webOptions: VideoPlayerWebOptions(allowContextMenu: false),
+        ),
+      );
+      await _controller.initialize();
+      await _controller.setLooping(true);
+      await _controller.setVolume(0.0);
+      await _controller.setPlaybackSpeed(1.25);
+      await _controller.play();
+      return _controller;
+    }
+
     on<InitEvent>((event, emit) async {
+      /*
+      /// BACKUP: when using Html5PlaylistManager
       _playlistManager = Html5PlaylistManager();
       await _playlistManager?.initialize();
 
-      // Listen to video changes and update state
-      _playlistManager?.videoStream.listen((video) {
-        add(HomeEvent.nextVideo(video, video.src));
-      });
+      // Set the video element directly - it's a single looping video
+      final video = _playlistManager?.currentVideo;
+      if (video != null) {
+        emit(state.copyWith(videoElement: video, isVideoInitialized: true));
+      }
+      */
+      final videoController = await initializeVidePlayer();
+      emit(
+        state.copyWith(
+          videoPlayerController: videoController,
+          isVideoInitialized: true,
+        ),
+      );
     });
 
     on<ResumeVideoEvent>((event, emit) async {
+      /*
       final video = state.videoElement;
 
       if (video != null) {
@@ -33,26 +64,34 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           // Only play if video is paused to avoid unnecessary calls
           if (video.paused) {
             await video.play();
-            print('Video resumed successfully');
+            debugPrint('Video resumed successfully');
           } else {
-            print('Video is already playing');
+            debugPrint('Video is already playing');
           }
         } catch (e) {
-          print('Error resuming video: $e');
+          debugPrint('Error resuming video: $e');
         }
       } else {
-        print('Cannot resume: video element is null');
+        debugPrint('Cannot resume: video element is null');
       }
-    });
+      */
 
-    on<NextVideoEvent>((event, emit) {
-      emit(
-        state.copyWith(
-          videoElement: event.videoElement,
-          currentVideoAsset: event.currentVideoAsset,
-          isVideoInitialized: true,
-        ),
-      );
+      final controller = state.videoPlayerController;
+      if (controller != null) {
+        try {
+          if (!controller.value.isPlaying) {
+            await controller.play();
+            debugPrint('VideoPlayerController resumed successfully');
+          } else {
+            debugPrint('VideoPlayerController is already playing');
+          }
+        } catch (e) {
+          debugPrint('Error resuming VideoPlayerController: $e');
+        }
+        emit(state.copyWith(videoPlayerController: controller));
+      } else {
+        debugPrint('Cannot resume: VideoPlayerController is null');
+      }
     });
 
     on<AddUserMessageEvent>((event, emit) async {
@@ -107,19 +146,16 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   @override
   Future<void> close() {
-    _playlistManager?.dispose();
+    // _playlistManager?.dispose();
+    state.videoPlayerController?.dispose();
     return super.close();
   }
 }
 
 @freezed
-class HomeEvent with _$HomeEvent {
+abstract class HomeEvent with _$HomeEvent {
   const factory HomeEvent.init() = InitEvent;
   const factory HomeEvent.resumeVideo() = ResumeVideoEvent;
-  const factory HomeEvent.nextVideo(
-    html.VideoElement videoElement,
-    String currentVideoAsset,
-  ) = NextVideoEvent;
   const factory HomeEvent.addUserMessage(String message) = AddUserMessageEvent;
   const factory HomeEvent.addAIMessage(String message) = AddAIMessageEvent;
   const factory HomeEvent.setChatTyping(bool isTyping) = SetChatTypingEvent;
@@ -135,7 +171,6 @@ abstract class HomeState with _$HomeState {
     @Default(false) bool isDarkMode,
     @Default(false) bool isVideoInitialized,
     @Default(null) html.VideoElement? videoElement,
-    @Default(AppAssets.heroPart1) String currentVideoAsset,
     @Default(false) bool isChatTyping,
     @Default([
       {MessageSender.aarkaAI: "Hello! How can I assist you today?"},
@@ -143,5 +178,6 @@ abstract class HomeState with _$HomeState {
     List<Map<MessageSender, String>> chatMessages,
     @Default(false) bool aiServiceOnError,
     @Default(null) String? chatSessionId,
+    @Default(null) VideoPlayerController? videoPlayerController,
   }) = _HomeState;
 }

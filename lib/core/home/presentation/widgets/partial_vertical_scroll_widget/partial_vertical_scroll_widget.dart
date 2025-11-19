@@ -12,82 +12,82 @@ class PartialVerticalScrollWidget extends StatefulWidget {
 
 List<z.Tuple3<String, String, String>> items = [
   z.Tuple3(
-    "images/buildings/image_one.jpg",
+    "images/buildings/image_one.webp",
     "Building 1",
     "Description 1: A beautiful building with modern architecture.",
   ),
   z.Tuple3(
-    "images/buildings/image_two.jpg",
+    "images/buildings/image_two.webp",
     "Building 1",
     "Description 1: A beautiful building with modern architecture.",
   ),
   z.Tuple3(
-    "images/buildings/image_three.jpg",
+    "images/buildings/image_three.webp",
     "Building 1",
     "Description 1: A beautiful building with modern architecture.",
   ),
   z.Tuple3(
-    "images/buildings/image_four.jpg",
+    "images/buildings/image_four.webp",
     "Building 2",
     "Description 2: A stunning skyscraper with a glass facade.",
   ),
   z.Tuple3(
-    "images/buildings/image_five.jpg",
+    "images/buildings/image_five.webp",
     "Building 3",
     "Description 3: A cozy cottage in the countryside.",
   ),
   z.Tuple3(
-    "images/buildings/image_six.jpg",
+    "images/buildings/image_six.webp",
     "Building 4",
     "Description 4: A luxurious villa with a private pool.",
   ),
   z.Tuple3(
-    "images/buildings/image_seven.jpg",
+    "images/buildings/image_seven.webp",
     "Building 5",
     "Description 5: A historic mansion with classic design elements.",
   ),
   z.Tuple3(
-    "images/buildings/image_eight.jpg",
+    "images/buildings/image_eight.webp",
     "Building 6",
     "Description 6: A modern office building with eco-friendly design.",
   ),
   z.Tuple3(
-    "images/buildings/image_nine.jpg",
+    "images/buildings/image_nine.webp",
     "Building 7",
     "Description 7: A charming townhouse in a bustling city.",
   ),
   z.Tuple3(
-    "images/buildings/image_ten.jpg",
+    "images/buildings/image_ten.webp",
     "Building 8",
     "Description 8: A serene lakeside cabin with stunning views.",
   ),
   z.Tuple3(
-    "images/buildings/image_eleven.jpg",
+    "images/buildings/image_eleven.webp",
     "Building 9",
     "Description 9: A grand palace with intricate architecture.",
   ),
   z.Tuple3(
-    "images/buildings/image_twelve.jpg",
+    "images/buildings/image_twelve.webp",
     "Building 10",
     "Description 10: A futuristic skyscraper with cutting-edge technology.",
   ),
   z.Tuple3(
-    "images/buildings/image_thirteen.jpg",
+    "images/buildings/image_thirteen.webp",
     "Building 11",
     "Description 11: A quaint bungalow surrounded by lush greenery.",
   ),
   z.Tuple3(
-    "images/buildings/image_fourteen.jpg",
+    "images/buildings/image_fourteen.webp",
     "Building 12",
     "Description 12: A luxurious penthouse with panoramic city views.",
   ),
   z.Tuple3(
-    "images/buildings/image_fifteen.jpg",
+    "images/buildings/image_fifteen.webp",
     "Building 13",
     "Description 13: A historic castle with timeless elegance.",
   ),
   z.Tuple3(
-    "images/buildings/image_sixteen.jpg",
+    "images/buildings/image_sixteen.webp",
     "Building 14",
     "Description 14: A minimalist home with sleek, modern design.",
   ),
@@ -96,81 +96,81 @@ List<z.Tuple3<String, String, String>> items = [
 List<z.Tuple3<String, String, String>> projectData = [
   // Modern Apartments / Residential Buildings
   z.Tuple3(
-    "images/buildings/image_one.jpeg",
+    "images/buildings/image_one.webp",
     "Adityaram Heights",
     "Luxury apartments designed for modern urban living.",
   ),
   z.Tuple3(
-    "images/buildings/image_two.jpeg",
+    "images/buildings/image_two.webp",
     "SkyVista Residences",
     "Live above the skyline with unmatched elegance.",
   ),
   z.Tuple3(
-    "images/buildings/image_three.jpeg",
+    "images/buildings/image_three.webp",
     "Elysium Enclave",
     "Where comfort meets contemporary design.",
   ),
   z.Tuple3(
-    "images/buildings/image_four.jpeg",
+    "images/buildings/image_four.webp",
     "SereneSquare",
     "Peaceful homes surrounded by green calm.",
   ),
   z.Tuple3(
-    "images/buildings/image_five.jpeg",
+    "images/buildings/image_five.webp",
     "The Urban Crest",
     "Modern architecture redefining city life.",
   ),
 
   // Villas / Premium Homes
   z.Tuple3(
-    "images/buildings/image_six.jpeg",
+    "images/buildings/image_six.webp",
     "Aurum Villa",
     "Experience golden moments in every corner.",
   ),
   z.Tuple3(
-    "images/buildings/image_seven.jpeg",
+    "images/buildings/image_seven.webp",
     "Casa Del Sol",
     "A home filled with sunshine and style.",
   ),
   z.Tuple3(
-    "images/buildings/image_eight.jpeg",
+    "images/buildings/image_eight.webp",
     "Magnolia Manor",
     "Timeless charm blended with modern comfort.",
   ),
   z.Tuple3(
-    "images/buildings/image_nine.jpeg",
+    "images/buildings/image_nine.webp",
     "The Haven",
     "A peaceful retreat crafted for your family.",
   ),
   z.Tuple3(
-    "images/buildings/image_ten.jpeg",
+    "images/buildings/image_ten.webp",
     "Vista Verde Villa",
     "Nature and luxury in perfect harmony.",
   ),
 
   // Commercial / Office Buildings
   z.Tuple3(
-    "images/buildings/image_eleven.jpeg",
+    "images/buildings/image_eleven.webp",
     "Orion Tower",
     "A bold statement for tomorrow's business leaders.",
   ),
   z.Tuple3(
-    "images/buildings/image_twelve.jpeg",
+    "images/buildings/image_twelve.webp",
     "Vertex Square",
     "Where innovation meets architectural brilliance.",
   ),
   z.Tuple3(
-    "images/buildings/image_thirteen.jpeg",
+    "images/buildings/image_thirteen.webp",
     "Infinity Plaza",
     "Designed for success, built for the future.",
   ),
   z.Tuple3(
-    "images/buildings/image_fourteen.jpeg",
+    "images/buildings/image_fourteen.webp",
     "Axis Corporate Hub",
     "Empowering businesses through elegant spaces.",
   ),
   z.Tuple3(
-    "images/buildings/image_fifteen.jpeg",
+    "images/buildings/image_fifteen.webp",
     "Nova One",
     "A modern landmark for forward-thinking enterprises.",
   ),

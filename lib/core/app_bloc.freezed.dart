@@ -12,11 +12,17 @@ part of 'app_bloc.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
-mixin _$AppEvent {
+mixin _$AppEvent implements DiagnosticableTreeMixin {
 
 
 
 
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AppEvent'))
+    ;
+}
 
 @override
 bool operator ==(Object other) {
@@ -28,7 +34,7 @@ bool operator ==(Object other) {
 int get hashCode => runtimeType.hashCode;
 
 @override
-String toString() {
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
   return 'AppEvent()';
 }
 
@@ -180,7 +186,7 @@ return submitAdPopupRequest(_that.params);case _:
 /// @nodoc
 
 
-class ToggleDarkModeEvent implements AppEvent {
+class ToggleDarkModeEvent with DiagnosticableTreeMixin implements AppEvent {
   const ToggleDarkModeEvent();
   
 
@@ -188,6 +194,12 @@ class ToggleDarkModeEvent implements AppEvent {
 
 
 
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AppEvent.toggleDarkMode'))
+    ;
+}
 
 @override
 bool operator ==(Object other) {
@@ -199,7 +211,7 @@ bool operator ==(Object other) {
 int get hashCode => runtimeType.hashCode;
 
 @override
-String toString() {
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
   return 'AppEvent.toggleDarkMode()';
 }
 
@@ -212,7 +224,7 @@ String toString() {
 /// @nodoc
 
 
-class SubmitAdPopupRequestEvent implements AppEvent {
+class SubmitAdPopupRequestEvent with DiagnosticableTreeMixin implements AppEvent {
   const SubmitAdPopupRequestEvent(final  Map<String, String> params): _params = params;
   
 
@@ -231,6 +243,12 @@ class SubmitAdPopupRequestEvent implements AppEvent {
 $SubmitAdPopupRequestEventCopyWith<SubmitAdPopupRequestEvent> get copyWith => _$SubmitAdPopupRequestEventCopyWithImpl<SubmitAdPopupRequestEvent>(this, _$identity);
 
 
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AppEvent.submitAdPopupRequest'))
+    ..add(DiagnosticsProperty('params', params));
+}
 
 @override
 bool operator ==(Object other) {
@@ -242,7 +260,7 @@ bool operator ==(Object other) {
 int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_params));
 
 @override
-String toString() {
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
   return 'AppEvent.submitAdPopupRequest(params: $params)';
 }
 
@@ -282,7 +300,7 @@ as Map<String, String>,
 }
 
 /// @nodoc
-mixin _$AppState {
+mixin _$AppState implements DiagnosticableTreeMixin {
 
  bool get isDarkMode; bool get isAdvPopupRequestInProgress;
 /// Create a copy of AppState
@@ -292,6 +310,12 @@ mixin _$AppState {
 $AppStateCopyWith<AppState> get copyWith => _$AppStateCopyWithImpl<AppState>(this as AppState, _$identity);
 
 
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AppState'))
+    ..add(DiagnosticsProperty('isDarkMode', isDarkMode))..add(DiagnosticsProperty('isAdvPopupRequestInProgress', isAdvPopupRequestInProgress));
+}
 
 @override
 bool operator ==(Object other) {
@@ -303,7 +327,7 @@ bool operator ==(Object other) {
 int get hashCode => Object.hash(runtimeType,isDarkMode,isAdvPopupRequestInProgress);
 
 @override
-String toString() {
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
   return 'AppState(isDarkMode: $isDarkMode, isAdvPopupRequestInProgress: $isAdvPopupRequestInProgress)';
 }
 
@@ -476,7 +500,7 @@ return $default(_that.isDarkMode,_that.isAdvPopupRequestInProgress);case _:
 /// @nodoc
 
 
-class _AppState implements AppState {
+class _AppState with DiagnosticableTreeMixin implements AppState {
   const _AppState({this.isDarkMode = false, this.isAdvPopupRequestInProgress = false});
   
 
@@ -490,6 +514,12 @@ class _AppState implements AppState {
 _$AppStateCopyWith<_AppState> get copyWith => __$AppStateCopyWithImpl<_AppState>(this, _$identity);
 
 
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'AppState'))
+    ..add(DiagnosticsProperty('isDarkMode', isDarkMode))..add(DiagnosticsProperty('isAdvPopupRequestInProgress', isAdvPopupRequestInProgress));
+}
 
 @override
 bool operator ==(Object other) {
@@ -501,7 +531,7 @@ bool operator ==(Object other) {
 int get hashCode => Object.hash(runtimeType,isDarkMode,isAdvPopupRequestInProgress);
 
 @override
-String toString() {
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
   return 'AppState(isDarkMode: $isDarkMode, isAdvPopupRequestInProgress: $isAdvPopupRequestInProgress)';
 }
 

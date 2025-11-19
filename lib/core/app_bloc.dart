@@ -1,6 +1,7 @@
 import 'package:aarkaweb/core/commons/ad_manager.dart';
 import 'package:aarkaweb/services/api_service.dart';
 import 'package:bloc/bloc.dart';
+import 'package:flutter/foundation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 
@@ -22,7 +23,9 @@ class AppBloc extends Bloc<AppEvent, AppState> {
       try {
         await apiService.submitAnyForm(event.params);
       } catch (e) {
-        print('Error submitting ad popup request: $e');
+        if (kDebugMode) {
+          print('Error submitting ad popup request: $e');
+        }
       } finally {
         emit(state.copyWith(isAdvPopupRequestInProgress: false));
       }
@@ -31,7 +34,7 @@ class AppBloc extends Bloc<AppEvent, AppState> {
 }
 
 @freezed
-class AppEvent with _$AppEvent {
+abstract class AppEvent with _$AppEvent {
   const factory AppEvent.toggleDarkMode() = ToggleDarkModeEvent;
   const factory AppEvent.submitAdPopupRequest(Map<String, String> params) =
       SubmitAdPopupRequestEvent;

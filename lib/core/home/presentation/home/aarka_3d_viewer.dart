@@ -49,6 +49,7 @@ class _Aarka3dViewerState extends State<Aarka3dViewer> {
       controller: controller,
       src: "assets/${widget.modelSrc}",
       enableTouch: true,
+
       activeGestureInterceptor: true,
       progressBarColor: Colors.blue,
       onProgress: (double progressValue) {

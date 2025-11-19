@@ -1,7 +1,19 @@
 {
+  "flutter": {
+    "platforms": {
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "agentiqminds-2b050",
+          "configurations": {
+            "web": "1:1045691967232:web:bdbc533f41596fa7bb75e5"
+          }
+        }
+      }
+    }
+  },
   "hosting": {
+    "site": "agentiqminds-2b050",
     "public": "build/web",
-    "site": "testing-aarka-site",
     "ignore": [
       "firebase.json",
       "**/.*",

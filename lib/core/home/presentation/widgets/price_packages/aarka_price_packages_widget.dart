@@ -71,19 +71,19 @@ class _AarkaPricePackagesWidgetState extends State<AarkaPricePackagesWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final horizontalMargin = getWidth(
+      context,
+      percent: isMobileView(context) ? 2.5 : 10,
+    );
     return Container(
-      margin: EdgeInsets.symmetric(
-        horizontal:
-            MediaQuery.of(context).size.width *
-            (isMobileView(context) ? 0.025 : 0.1),
-      ),
+      margin: EdgeInsets.symmetric(horizontal: horizontalMargin),
       child:
           (isMobileView(context) || isTabletView(context))
               ? buildListWidget()
               : Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
-                spacing: 24,
+                spacing: horizontalMargin * 0.25,
                 children:
                     packages.map((pkg) {
                       return Expanded(flex: 1, child: buildPackageCard(pkg));
@@ -105,7 +105,7 @@ class _AarkaPricePackagesWidgetState extends State<AarkaPricePackagesWidget> {
 
   Widget buildPackageCard(PricePackage pkg) {
     return Container(
-      margin: const EdgeInsets.all(24),
+      margin: const EdgeInsets.symmetric(vertical: 24),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         gradient: LinearGradient(

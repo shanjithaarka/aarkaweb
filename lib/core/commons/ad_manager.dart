@@ -97,7 +97,7 @@ class AdManager {
             }
           },
           child: AlertDialog(
-            title: const Text('Advertisement'),
+            // title: const Text('Advertisement'),
             content: AdvPopup(),
           ),
         );

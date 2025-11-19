@@ -1,5 +1,4 @@
 import 'package:aarkaweb/resources/app_theme.dart';
-import 'package:aarkaweb/utils/size_helpers.dart';
 import 'package:flutter/material.dart';
 
 class LinkWidget extends StatelessWidget {

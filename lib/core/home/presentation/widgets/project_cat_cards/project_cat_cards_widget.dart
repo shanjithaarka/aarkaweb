@@ -39,12 +39,12 @@ List<Tuple4<String, String, String, String>> projectCatCards = [
     "Gated communities outside the city, farm-to-table developments, and smart village projects.",
     "${projectCatCardsBaseImgPath}${AppAssets.arcadianImage}",
   ),
-  Tuple4(
-    "The Industrial Forge",
-    "Essential, large-scale industrial and logistics properties like mega-warehouses, advanced manufacturing hubs, and crucial distribution centers.",
-    "Industrial parks, logistics hubs near ports/rail, and fulfillment centers.",
-    "${projectCatCardsBaseImgPath}${AppAssets.industrialForgeImage}",
-  ),
+  // Tuple4(
+  //   "The Industrial Forge",
+  //   "Essential, large-scale industrial and logistics properties like mega-warehouses, advanced manufacturing hubs, and crucial distribution centers.",
+  //   "Industrial parks, logistics hubs near ports/rail, and fulfillment centers.",
+  //   "${projectCatCardsBaseImgPath}${AppAssets.industrialForgeImage}",
+  // ),
 ];
 
 class ProjectCatCardsWidget extends StatelessWidget {

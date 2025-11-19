@@ -7,10 +7,10 @@ import 'package:aarkaweb/utils/size_helpers.dart';
 import 'package:flutter/material.dart';
 
 const String aboutText =
-    '''With over 25 years of excellence in the construction and real estate industry, our journey stands as a proud testament to quality, trust, and innovation. Rooted in a second-generation legacy of civil engineering, we bring deep technical expertise, modern design thinking, and time-tested craftsmanship to every project we undertake.''';
+    '''With over 15 years of excellence in the construction and real estate industry, our journey stands as a proud testament to quality, trust, and innovation. Rooted in a second-generation legacy of civil engineering, we bring deep technical expertise, modern design thinking, and time-tested craftsmanship to every project we undertake.''';
 
 const String founderText =
-    '''Founded by Mr. Sanjith Kishore, our company has successfully delivered 20+ residential and commercial projects, each reflecting our commitment to architectural precision, aesthetic elegance, and sustainable living.''';
+    '''Founded by Mr. Shanjith Kishore, our company has successfully delivered 20+ residential and commercial projects, each reflecting our commitment to architectural precision, aesthetic elegance, and sustainable living.''';
 
 const String missionText =
     '''Our mission is to redefine urban living by creating spaces that blend functionality with beauty, ensuring every project not only meets but exceeds client expectations.''';
@@ -158,7 +158,7 @@ class AboutPageMobile extends StatelessWidget {
                   runSpacing: heightPercent(2.8, min: 16, max: 32),
                   children: [
                     _MetricCard(
-                      value: '25+ Years',
+                      value: '15+ Years',
                       label: 'Legacy of excellence in civil engineering',
                       isMobile: true,
                     ),
@@ -410,7 +410,7 @@ class AboutPageTablet extends StatelessWidget {
                   runSpacing: heightPercent(2.6, min: 16, max: 30),
                   children: [
                     _MetricCard(
-                      value: '25+ Years',
+                      value: '15+ Years',
                       label: 'Legacy of excellence in civil engineering',
                     ),
                     _MetricCard(
@@ -656,7 +656,7 @@ class AboutPageDesktop extends StatelessWidget {
                   runSpacing: 24,
                   children: [
                     buildMetric(
-                      '25+ Years',
+                      '15+ Years',
                       'Legacy of excellence in civil engineering',
                     ),
                     buildMetric(

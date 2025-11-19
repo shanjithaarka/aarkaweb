@@ -25,8 +25,8 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     gh.factory<_i850.ApiService>(() => _i850.ApiService());
-    gh.factory<_i30.AdManager>(() => _i30.AdManager(gh<_i850.ApiService>()));
     gh.factory<_i84.HomeBloc>(() => _i84.HomeBloc(gh<_i850.ApiService>()));
+    gh.singleton<_i30.AdManager>(() => _i30.AdManager(gh<_i850.ApiService>()));
     gh.factory<_i358.ContactPageBloc>(
       () => _i358.ContactPageBloc(gh<_i850.ApiService>()),
     );

@@ -3,6 +3,7 @@ import 'package:aarkaweb/core/home/presentation/home/aarka_3d_viewer.dart';
 import 'package:aarkaweb/core/home/presentation/home/home_bloc.dart';
 import 'package:aarkaweb/core/home/presentation/widgets/hero/company_slogan_anim_text.dart';
 import 'package:aarkaweb/core/home/presentation/widgets/hero/cta_cards_column_widget.dart';
+import 'package:aarkaweb/core/home/presentation/widgets/hero/new_video_player_widget.dart';
 import 'package:aarkaweb/core/home/presentation/widgets/hero/optimized_hero_video_widget.dart';
 import 'package:aarkaweb/resources/app_assets.dart';
 import 'package:aarkaweb/utils/size_helpers.dart';
@@ -50,7 +51,8 @@ class HeroWidget extends StatelessWidget {
                 // Background content
                 SizedBox(
                   height: contentHeight,
-                  child: OptimizedHeroVideoWidget(),
+                  // child: OptimizedHeroVideoWidget(),
+                  child: NewVideoPlayerWidget(),
                 ),
 
                 // Sliding CTA card

@@ -8,6 +8,6 @@ final getIt = GetIt.instance;
 @injectableInit
 Future<void> configureDependencies() async {
   // Register ApiService as a singleton
-  getIt.init();
   getIt.registerLazySingleton<Dio>(() => Dio());
+  getIt.init();
 }

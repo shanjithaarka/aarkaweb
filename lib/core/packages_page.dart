@@ -30,7 +30,7 @@ class _PackagesPageState extends State<PackagesPage> {
       appBar: buildAppBar(context),
       endDrawer: endDrawer(context),
       body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 64, vertical: 32),
+        padding: const EdgeInsets.symmetric(vertical: 32),
         children: [
           _heroSection(context),
           _spacer(),
@@ -229,6 +229,20 @@ class _ConsultationStrip extends StatelessWidget {
         color: Theme.of(context).colorScheme.tertiary,
 
         borderRadius: BorderRadius.circular(12),
+      ),
+      margin: EdgeInsets.symmetric(
+        horizontal:
+            isMobileView(context)
+                ? 20
+                : isTabletView(context)
+                ? 24
+                : 32,
+        vertical:
+            isMobileView(context)
+                ? 20
+                : isTabletView(context)
+                ? 24
+                : 28,
       ),
       padding: EdgeInsets.symmetric(
         horizontal:
