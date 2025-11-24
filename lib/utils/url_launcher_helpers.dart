@@ -24,3 +24,16 @@ Future<void> launchEmail({String email = 'info@aarka.com'}) async {
     debugPrint("Error launching email: $e");
   }
 }
+
+Future<void> launchWebUrl(String url) async {
+  try {
+    final Uri uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri);
+    } else {
+      debugPrint("Could not launch $url");
+    }
+  } catch (e) {
+    debugPrint("Error launching URL: $e");
+  }
+}

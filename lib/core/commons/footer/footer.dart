@@ -121,7 +121,13 @@ class _FooterState extends State<Footer> {
                             children: [
                               _socialIcon(FontAwesomeIcons.facebookF),
                               const SizedBox(width: 15),
-                              _socialIcon(FontAwesomeIcons.instagram),
+                              _socialIcon(
+                                FontAwesomeIcons.instagram,
+                                onTap:
+                                    () => launchWebUrl(
+                                      "https://www.instagram.com/aarkaprojects/",
+                                    ),
+                              ),
                               const SizedBox(width: 15),
                               _socialIcon(FontAwesomeIcons.youtube),
                             ],
@@ -183,18 +189,19 @@ class _FooterState extends State<Footer> {
     );
   }
 
-  Widget _socialIcon(IconData icon) {
+  Widget _socialIcon(IconData icon, {VoidCallback? onTap}) {
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(color: Theme.of(context).colorScheme.tertiary),
       ),
-      child: FaIcon(
-        icon,
-        color: Theme.of(context).colorScheme.secondary,
-        size: 16,
-      ),
+      child: LinkIcon(icon: icon, onTap: onTap),
+      // child: FaIcon(
+      //   icon,
+      //   color: Theme.of(context).colorScheme.secondary,
+      //   size: 16,
+      // ),
     );
   }
 
