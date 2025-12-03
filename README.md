@@ -92,7 +92,7 @@ Copyright © 2024 AARKA. All rights reserved.
 
 ## 👥 Contact
 
-For questions or support, please contact through the website contact form or reach out to the development team.
+For questions or support, please contact support@agentiqminds.com .
 
 ---
 
