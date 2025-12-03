@@ -3,21 +3,26 @@
     "platforms": {
       "dart": {
         "lib/firebase_options.dart": {
-          "projectId": "agentiqminds-2b050",
+          "projectId": "aarka-projects",
           "configurations": {
-            "web": "1:1045691967232:web:bdbc533f41596fa7bb75e5"
+            "web": "1:728221544178:web:c7f4fb5d5918a0f4ea6a6b"
           }
         }
       }
     }
   },
   "hosting": {
-    "site": "agentiqminds-2b050",
     "public": "build/web",
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+     "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
     ]
   }
 }

@@ -12,8 +12,8 @@ class ApiService {
     'Accept': 'application/json',
     // Add CORS headers
     // 'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    // 'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+    // 'Access-Control-Allow-Headers': 'Content-Type, Authorization',
   };
   final Duration timeoutDuration = const Duration(seconds: 30);
   final int maxRetries = 3;
@@ -49,107 +49,52 @@ class ApiService {
   Future<Tuple2<bool, String?>> submitContactForm(
     Map<String, dynamic> data,
   ) async {
-    int attempt = 0;
+    try {
+      final response = await getIt<Dio>().post(
+        endPoints['submitContactForm']!,
+        data: data,
+      );
 
-    while (attempt < maxRetries) {
-      try {
-        final response = await getIt<Dio>().post(
-          endPoints['submitContactForm']!,
-          data: data,
-        );
-
-        if (response.statusCode == 200) {
-          return Tuple2(true, null);
-        } else if (response.statusCode == 400) {
-          return Tuple2(false, response.data['error'] ?? 'Bad Request');
-        } else {
-          debugPrint('Unexpected status code: ${response.statusCode}');
-          return Tuple2(
-            false,
-            'Unexpected status code: ${response.statusCode}',
-          );
-        }
-      } on DioException catch (e) {
-        attempt++;
-
-        debugPrint('Attempt $attempt failed: ${e.type}');
-        if (e.type == DioExceptionType.connectionError) {
-          debugPrint('Connection error - possible CORS issue');
-        }
-
-        if (attempt >= maxRetries) {
-          debugPrint(
-            'Request failed after $maxRetries attempts: ${e.toString()}',
-          );
-
-          return Tuple2(false, e.message);
-        }
-        await Future.delayed(const Duration(seconds: 2));
-      } catch (e) {
-        attempt++;
-        if (attempt >= maxRetries) {
-          debugPrint(
-            'Request failed after $maxRetries attempts: ${e.toString()}',
-          );
-
-          return Tuple2(false, e.toString());
-        }
-        await Future.delayed(const Duration(seconds: 2));
+      if (response.statusCode == 200) {
+        return Tuple2(true, null);
+      } else if (response.statusCode == 400) {
+        return Tuple2(false, response.data['error'] ?? 'Bad Request');
+      } else {
+        debugPrint('Unexpected status code: ${response.statusCode}');
+        return Tuple2(false, 'Unexpected status code: ${response.statusCode}');
       }
-    }
+    } on DioException catch (e) {
+      debugPrint('Request failed: ${e.toString()}');
+      return Tuple2(false, e.message);
+    } catch (e) {
+      debugPrint('Request failed: ${e.toString()}');
 
-    return Tuple2(false, 'Unknown error');
+      return Tuple2(false, e.toString());
+    }
   }
 
   Future<Tuple2<bool, String?>> submitAnyForm(Map<String, dynamic> data) async {
-    int attempt = 0;
-
-    while (attempt < maxRetries) {
-      try {
-        final response = await getIt<Dio>().post(
-          endPoints['submitContactForm']!,
-          data: data,
-        );
-
-        if (response.statusCode == 200) {
-          return Tuple2(true, null);
-        } else if (response.statusCode == 400) {
-          return Tuple2(false, response.data['error'] ?? 'Bad Request');
-        } else {
-          debugPrint('Unexpected status code: ${response.statusCode}');
-          return Tuple2(
-            false,
-            'Unexpected status code: ${response.statusCode}',
-          );
-        }
-      } on DioException catch (e) {
-        attempt++;
-        debugPrint('Attempt $attempt failed: ${e.type}');
-
-        if (e.type == DioExceptionType.connectionError) {
-          debugPrint('Connection error - possible CORS issue');
-        }
-
-        if (attempt >= maxRetries) {
-          debugPrint(
-            'Request failed after $maxRetries attempts: ${e.toString()}',
-          );
-          return Tuple2(false, e.toString());
-        }
-        await Future.delayed(const Duration(seconds: 2));
-      } catch (e) {
-        attempt++;
-        if (attempt >= maxRetries) {
-          debugPrint(
-            'Request failed after $maxRetries attempts: ${e.toString()}',
-          );
-
-          return Tuple2(false, e.toString());
-        }
-        await Future.delayed(const Duration(seconds: 2));
+    try {
+      final response = await getIt<Dio>().post(
+        endPoints['submitContactForm']!,
+        data: data,
+      );
+      if (response.statusCode == 200) {
+        return Tuple2(true, null);
+      } else if (response.statusCode == 400) {
+        return Tuple2(false, response.data['error'] ?? 'Bad Request');
+      } else {
+        debugPrint('Unexpected status code: ${response.statusCode}');
+        return Tuple2(false, 'Unexpected status code: ${response.statusCode}');
       }
+    } on DioException catch (e) {
+      debugPrint('Request failed : ${e.toString()}');
+      return Tuple2(false, e.toString());
+    } catch (e) {
+      debugPrint('Request failed : ${e.toString()}');
+
+      return Tuple2(false, e.toString());
     }
-    return Tuple2(false, 'Unknown error');
   }
 
   Future<Tuple2<bool, String?>> postUserMessage(

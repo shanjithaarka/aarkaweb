@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "agentiqminds-2b050"
-  }
+    "default": "aarka-projects",
+    "production": "aarka-projects"
+  },
+  "targets": {},
+  "etags": {}
 }

@@ -82,7 +82,10 @@ class ContactInfoWidget extends StatelessWidget {
                   children: [
                     Icon(Icons.mail_outline, color: iconColor, size: iconSize),
                     SizedBox(height: 8),
-                    LinkWidget(onTap: launchEmail, text: "support@aarka.com"),
+                    LinkWidget(
+                      onTap: launchEmail,
+                      text: "main@aarkaprojects.com",
+                    ),
                     SizedBox(height: 4),
                     SelectableText(
                       "Reach us anytime for support",

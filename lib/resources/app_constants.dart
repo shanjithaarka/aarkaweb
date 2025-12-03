@@ -15,7 +15,7 @@ class AppConstants {
   AppConstants._(); // Private constructor to prevent instantiation
 
   static const String baseUrl =
-      "https://us-central1-agentiqminds-2b050.cloudfunctions.net/";
+      "https://us-central1-aarka-projects.cloudfunctions.net/";
 
   // ═══════════════════════════════════════════════════════════════════════════
   // ICON Sizes

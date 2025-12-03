@@ -40,7 +40,6 @@ class MyApp extends StatelessWidget {
             (BuildContext context, AppState state) => MaterialApp.router(
               title: 'A A R K A',
               theme: FlexThemeData.light(scheme: FlexScheme.deepBlue),
-              // AppTheme.lightTheme,
               themeMode: state.isDarkMode ? ThemeMode.dark : ThemeMode.light,
               darkTheme: FlexThemeData.dark(scheme: FlexScheme.deepBlue),
               routerConfig: router,

@@ -18,9 +18,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   HomeBloc(this.apiService) : super(const HomeState()) {
     Future<VideoPlayerController> initializeVidePlayer() async {
       final _controller = VideoPlayerController.networkUrl(
-        Uri.parse(
-          'https://firebasestorage.googleapis.com/v0/b/agentiqminds-2b050.firebasestorage.app/o/output.mp4?alt=media&token=34ce3e72-0a10-4458-8efb-6743f5fa8e59',
-        ),
+        Uri.parse('http://cdn.aarkaprojects.com/output.mp4'),
         videoPlayerOptions: VideoPlayerOptions(
           allowBackgroundPlayback: true,
           webOptions: VideoPlayerWebOptions(allowContextMenu: false),

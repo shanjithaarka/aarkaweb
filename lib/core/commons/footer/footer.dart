@@ -197,11 +197,6 @@ class _FooterState extends State<Footer> {
         border: Border.all(color: Theme.of(context).colorScheme.tertiary),
       ),
       child: LinkIcon(icon: icon, onTap: onTap),
-      // child: FaIcon(
-      //   icon,
-      //   color: Theme.of(context).colorScheme.secondary,
-      //   size: 16,
-      // ),
     );
   }
 
@@ -283,7 +278,7 @@ class OfficeAddressWidget extends StatelessWidget {
             children: [
               Icon(Icons.email, size: 16),
               const SizedBox(width: 10),
-              LinkWidget(onTap: launchEmail, text: "support@aarka.com"),
+              LinkWidget(onTap: launchEmail, text: "main@aarkaprojects.com"),
             ],
           ),
         ),
